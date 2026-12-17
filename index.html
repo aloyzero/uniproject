@@ -293,7 +293,15 @@
       <h1>Portfolio</h1>
       <div class="rule"></div>
     </header>
-    <div class="tabs" id="tabs"></div>
+    <div class="tabs" id="tabs">
+      <button
+        type="button"
+        id="intro-shortcut"
+        aria-label="Jump to the introduction"
+      >
+        Introduction
+      </button>
+    </div>
     <div class="mode">
       <button type="button" class="on" data-m="both">Both</button>
       <button type="button" data-m="before">Before</button>
@@ -330,9 +338,9 @@
           "After studying this lesson, I understood that creative writing involves imagination, originality, and personal expression. I learned how to develop ideas, use descriptive language, and organize thoughts creatively. I also recognized the importance of creativity in developing writing skills.",
         ],
         [
-          "introduction to reading and writing ",
-          "Before studying this lesson, I thought giving a speech was just standing up and saying what I had prepared. I rarely thought about my audience or my purpose, and I did not see how much voice, eye contact, and body language affect the message. I often felt nervous and tried to read every word from my notes.",
-          "After studying this lesson, I understood that effective public speaking is the art of expressing ideas, engaging an audience, and communicating with confidence. I learned that studying speeches means looking at the speaker's purpose and audience, tone of voice, main message, and language. I also learned that a good speech needs planning, research, and good organization: choosing an interesting topic, collecting information, and organizing my ideas. Most importantly, I saw that a successful speech depends not only on what we say but also on how we say it. Speaking clearly, keeping eye contact, using natural gestures, and staying calm and confident all help, and practicing beforehand makes delivery better.",
+          "Introduction to Reading and Writing",
+          "Before studying this lesson, I treated reading and writing as separate tasks. I often read without noticing how the writer organized ideas, and I wrote without thinking carefully about my audience or purpose.",
+          "After studying this lesson, I understood that reading and writing work together. Reading helps me notice how writers develop ideas, choose words, and organize information, while writing helps me express my own ideas clearly. I learned to approach texts with a purpose, ask questions as I read, and revise my writing so that it is accurate, coherent, and appropriate for my audience.",
         ],
       ];
       var IMG =
@@ -362,6 +370,11 @@
           "Imagination makes writing yours!",
           "Show, do not tell.",
           "Read widely, write daily.",
+        ],
+        [
+          "Read to understand, write to express!",
+          "Ask what the writer wants you to know.",
+          "Revise for clarity, not just mistakes.",
         ],
       ];
       var AC = null,
@@ -448,17 +461,26 @@
       };
       var tabs = document.getElementById("tabs"),
         box = document.getElementById("cards");
+      document.getElementById("intro-shortcut").onclick = function () {
+        document.getElementById("l6").scrollIntoView({ behavior: "smooth" });
+      };
       L.forEach(function (x, i) {
         var n = i == 4 ? "5" : "";
         var c = document.createElement("section");
         c.className = "card";
         c.id = "l" + (i + 1);
+        var heading =
+          i == 5
+            ? "<h2>" + x[0] + "</h2>"
+            : '<h2>Lecture <span class="num" contenteditable="true" spellcheck="false">' +
+              (n || "__") +
+              "</span>: " +
+              x[0] +
+              "</h2>";
         c.innerHTML =
-          '<div class="uni">Mustapha Ben Boulaid University - Batna 2</div><h2>Lecture <span class="num" contenteditable="true" spellcheck="false">' +
-          (n || "__") +
-          "</span>: " +
-          x[0] +
-          '</h2><div class="b"><h3>Before studying:</h3><p>' +
+          '<div class="uni">Mustapha Ben Boulaid University - Batna 2</div>' +
+          heading +
+          '<div class="b"><h3>Before studying:</h3><p>' +
           x[1] +
           '</p></div><div class="a"><h3>After studying:</h3><p>' +
           x[2] +
@@ -498,13 +520,15 @@
             { threshold: 0.6 },
           ).observe(m);
         }
-        var t = document.createElement("button");
-        t.type = "button";
-        t.textContent = x[0].split(" ").slice(0, 2).join(" ");
-        t.onclick = function () {
-          c.scrollIntoView({ behavior: "smooth" });
-        };
-        tabs.appendChild(t);
+        if (i != 5) {
+          var t = document.createElement("button");
+          t.type = "button";
+          t.textContent = x[0].split(" ").slice(0, 2).join(" ");
+          t.onclick = function () {
+            c.scrollIntoView({ behavior: "smooth" });
+          };
+          tabs.appendChild(t);
+        }
       });
       document.querySelectorAll(".mode button").forEach(function (b) {
         b.onclick = function () {
